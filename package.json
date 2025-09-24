@@ -1,0 +1,51 @@
+{
+  "name": "devpm",
+  "version": "1.0.0",
+  "description": "Advanced Task/Project Management System - Portfolio Showcase",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "test:coverage": "npm run test:coverage --workspaces",
+    "lint": "npm run lint --workspaces",
+    "lint:fix": "npm run lint:fix --workspaces",
+    "clean": "npm run clean --workspaces && rimraf node_modules",
+    "docker:dev": "docker compose -f infra/docker/local.yaml up --build",
+    "docker:prod": "docker compose -f infra/docker/prod.yaml up --build",
+    "prepare": "husky install"
+  },
+  "keywords": [
+    "typescript",
+    "nodejs",
+    "react",
+    "redux",
+    "postgresql",
+    "clickhouse",
+    "docker",
+    "project-management",
+    "portfolio"
+  ],
+  "author": "mrfiftyfifty <dev@mrfiftyfifty.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@commitlint/cli": "^18.4.3",
+    "@commitlint/config-conventional": "^18.4.3",
+    "@types/node": "^20.10.4",
+    "concurrently": "^8.2.2",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
